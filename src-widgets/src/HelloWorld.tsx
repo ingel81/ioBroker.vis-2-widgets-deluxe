@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import type { RxRenderWidgetProps, RxWidgetInfo, VisRxWidgetState, VisRxWidgetProps } from '@iobroker/types-vis-2';
 import { Button, Card, CardContent, Typography, Box, TextField, IconButton, Divider, Paper, Chip } from '@mui/material';
 import {

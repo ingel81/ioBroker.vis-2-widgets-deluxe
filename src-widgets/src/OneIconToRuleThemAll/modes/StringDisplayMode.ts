@@ -120,8 +120,19 @@ export class StringDisplayModeLogic {
             return JSON.stringify(value);
         }
 
-        // At this point, value is a primitive (string, number, boolean, etc.)
-        return String(value as string | number | boolean | symbol | bigint);
+        // At this point, value is a primitive (string, number, boolean, etc.) or a function
+        switch (typeof value) {
+            case 'string':
+                return value;
+            case 'number':
+            case 'boolean':
+            case 'bigint':
+            case 'symbol':
+            case 'function':
+                return value.toString();
+            default:
+                return null;
+        }
     }
 
     /**

@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import ReactDOM from 'react-dom';
 import type { RxRenderWidgetProps, RxWidgetInfo, VisRxWidgetProps } from '@iobroker/types-vis-2';
 import { Dialog, DialogContent, DialogTitle, IconButton, Typography } from '@mui/material';

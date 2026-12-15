@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Box } from '@mui/material';
 
 interface IconProps {
@@ -11,7 +11,7 @@ interface IconProps {
 
 /**
  * Icon component that supports SVG and image rendering with color customization
- * Replacement for deprecated @iobroker/adapter-react-v5 Icon component
+ * Replacement for deprecated `@iobroker/adapter-react-v5` Icon component
  */
 const Icon: React.FC<IconProps> = ({ src, style = {}, alt = 'icon', className, color }) => {
     const isSvgDataUrl = src.startsWith('data:image/svg');
