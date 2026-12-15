@@ -60,8 +60,9 @@
     "test": "npm run test:js && npm run test:package",
     "update-packages": "npx -y npm-check-updates --upgrade && cd src-widgets && npx -y npm-check-updates --upgrade",
     "npm": "npm i && cd src-widgets && npm i -f",
-    "dev": "./scripts/dev.sh",
-    "dev:setup": "dev-server setup"
+    "dev": "node scripts/dev.js",
+    "dev:setup": "npx -y @iobroker/dev-server@0.8.0 setup",
+    "dev:iob": "node .dev-server/default/node_modules/iobroker.js-controller/iobroker.js"
   },
   "bugs": {
     "url": "https://github.com/ingel81/ioBroker.vis-2-widgets-deluxe/issues"

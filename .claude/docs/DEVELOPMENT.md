@@ -20,8 +20,8 @@ Dies startet:
 - **File sync + vis-2 auto-restart** (bei jedem Build)
 
 **Zugriff:**
-- Admin: http://localhost:8082/admin
-- vis-2: http://localhost:8082/vis-2-beta/
+- Admin: http://127.0.0.1:8081
+- vis-2 Editor: http://127.0.0.1:8082/vis-2/edit.html
 
 ## Development Workflow
 
@@ -54,7 +54,7 @@ Module Federation lädt Widgets als "Remotes" zur Laufzeit. Vites HMR kann Remot
 
 Der Dev-Workflow führt automatisch aus:
 ```bash
-./.dev-server/default/iob restart vis-2
+npm run dev:iob -- restart vis-2
 ```
 
 Dies startet die vis-2 Adapter-Instanz innerhalb ioBroker neu, was den Widget-Cache leert und Widgets von der Festplatte neu lädt. Das ist der Schlüssel zur Live-Development!
@@ -76,7 +76,7 @@ ioBroker.vis-2-widgets-deluxe/
 ├── .dev-server/             # Dev-server Umgebung
 ├── .claude/                 # Claude Code Dokumentation
 │   └── docs/                # Entwickler-Dokumentation
-├── dev.sh                   # Development-Script
+├── scripts/dev.js           # Development-Script (Linux/macOS/Windows)
 ├── tasks.js                 # Production build
 └── io-package.json          # Widget-Metadaten
 ```
@@ -195,7 +195,7 @@ Der Development-Workflow nutzt:
 1. **Vite build watch** - Überwacht `src-widgets/src/` und rebuildet bei Änderungen
 2. **watch-and-copy.js** - Pollt `src-widgets/build/` und kopiert nach `widgets/`
 3. **Symlink** - `.dev-server/.../vis-2-widgets-deluxe → widgets/vis-2-widgets-deluxe`
-4. **Auto-restart** - Startet vis-2 Adapter-Instanz neu via `./.dev-server/default/iob restart vis-2`
+4. **Auto-restart** - Startet vis-2 Adapter-Instanz neu via `npm run dev:iob -- restart vis-2`
 
 Dateifluss: `src-widgets/src/` → (vite) → `src-widgets/build/` → (copy) → `widgets/` → (symlink) → `.dev-server/`
 

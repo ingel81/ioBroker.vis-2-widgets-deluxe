@@ -4,7 +4,7 @@
 // Simple polling-based watch - no external dependencies needed
 
 const fs = require('fs');
-const fse = require('fs-extra');
+// only Node built-ins (fs.cp needs Node >= 16.7), no external dependencies
 const path = require('path');
 
 // Project root is parent directory of scripts/
@@ -28,7 +28,7 @@ async function copyFiles() {
 
     try {
         // Ensure dest exists
-        await fse.ensureDir(DEST);
+        await fs.promises.mkdir(DEST, { recursive: true });
 
         // Copy all files except index.html and mf-manifest.json
         const files = await fs.promises.readdir(SRC, { withFileTypes: true });
@@ -43,7 +43,7 @@ async function copyFiles() {
             }
 
             // Copy files and directories
-            await fse.copy(srcPath, destPath, { overwrite: true });
+            await fs.promises.cp(srcPath, destPath, { recursive: true, force: true });
         }
 
         const timestamp = new Date().toLocaleTimeString();
@@ -51,19 +51,20 @@ async function copyFiles() {
 
         // Restart vis-2 and our adapter (like YouTube example)
         console.log(`🔄 [${timestamp}] Restarting vis-2 and adapter...`);
-        const { execSync } = require('child_process');
+        const { execFileSync } = require('child_process');
         try {
-            const iobPath = path.join(PROJECT_ROOT, '.dev-server', 'default', 'iob');
+            // Call js-controller directly: dev-server creates no "iob" wrapper on Windows
+            const iobArgs = [path.join(PROJECT_ROOT, '.dev-server', 'default', 'node_modules', 'iobroker.js-controller', 'iobroker.js')];
 
             // Restart vis-2
-            execSync(`${iobPath} restart vis-2`, {
+            execFileSync(process.execPath, [...iobArgs, 'restart', 'vis-2'], {
                 cwd: PROJECT_ROOT,
                 stdio: 'pipe',
                 timeout: 10000
             });
 
             // Restart our adapter
-            execSync(`${iobPath} restart vis-2-widgets-deluxe`, {
+            execFileSync(process.execPath, [...iobArgs, 'restart', 'vis-2-widgets-deluxe'], {
                 cwd: PROJECT_ROOT,
                 stdio: 'pipe',
                 timeout: 10000
@@ -73,7 +74,7 @@ async function copyFiles() {
             console.log(`⏳ Wait ~20 seconds for vis-2 to fully restart, then refresh browser (F5)`);
         } catch (restartError) {
             console.error('⚠️  Could not restart:', restartError.message);
-            console.log(`   Try manually: ./.dev-server/default/iob restart vis-2 && ./.dev-server/default/iob restart vis-2-widgets-deluxe`);
+            console.log(`   Try manually: npm run dev:iob -- restart vis-2`);
         }
 
     } catch (error) {
@@ -86,7 +87,7 @@ async function copyFiles() {
 async function checkAndCopy() {
     try {
         // Check if src directory exists
-        if (!await fse.pathExists(SRC)) {
+        if (!fs.existsSync(SRC)) {
             return;
         }
 
@@ -116,7 +117,7 @@ async function checkAndCopy() {
 
 // Initial copy if build exists
 (async () => {
-    if (await fse.pathExists(SRC)) {
+    if (fs.existsSync(SRC)) {
         console.log('🔄 Initial copy...');
         await copyFiles();
         console.log('');

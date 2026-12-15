@@ -61,7 +61,7 @@ componentDidUpdate(prevProps, prevState) {
 3. **Bei hartnäckigen Caching-Problemen:**
    ```bash
    # vis-2 Adapter komplett neu starten
-   ./.dev-server/default/iob restart vis-2
+   npm run dev:iob -- restart vis-2
    # 20 Sekunden warten
    # Browser KOMPLETT schließen (alle Fenster/Tabs)
    # Browser neu öffnen
@@ -123,12 +123,12 @@ Module Federation cached Remote-Module aggressiv (Browser + Vite).
 **Bei hartnäckigem Cache:**
 ```bash
 # 1. vis-2 stoppen
-./.dev-server/default/iob stop vis-2
+npm run dev:iob -- stop vis-2
 
 # 2. Browser KOMPLETT schließen (alle Fenster!)
 
 # 3. vis-2 starten
-./.dev-server/default/iob start vis-2
+npm run dev:iob -- start vis-2
 
 # 4. 20 Sekunden warten
 
@@ -172,9 +172,9 @@ Widget-Code wurde geändert, aber Änderungen erscheinen nicht im Browser.
 5. **Immer noch nicht?**
    ```bash
    # vis-2 komplett neu starten + Browser schließen
-   ./.dev-server/default/iob stop vis-2
+   npm run dev:iob -- stop vis-2
    # Browser ALLE Fenster schließen
-   ./.dev-server/default/iob start vis-2
+   npm run dev:iob -- start vis-2
    # 20s warten, Browser neu öffnen
    ```
 
@@ -254,7 +254,7 @@ npm run build
 
 **4. vis-2 Adapter neu gestartet?**
 ```bash
-./.dev-server/default/iob restart vis-2
+npm run dev:iob -- restart vis-2
 # Oder in Production: Adapter über Admin neu starten
 ```
 
@@ -401,13 +401,13 @@ Widget-Settings:
 
 ```bash
 # Logs prüfen
-./.dev-server/default/iob logs vis-2
+npm run dev:iob -- logs vis-2
 
 # Adapter-Status prüfen
-./.dev-server/default/iob list instances
+npm run dev:iob -- list instances
 
 # Neu starten
-./.dev-server/default/iob restart vis-2
+npm run dev:iob -- restart vis-2
 ```
 
 ### Port bereits belegt
