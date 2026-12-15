@@ -12,6 +12,8 @@ const config = {
     plugins: [
         federation({
             manifest: true,
+            // vis-2 loads the widgets at runtime only; no TypeScript declarations (@mf-types) needed
+            dts: false,
             name: 'vis2deluxeWidgets',
             filename: 'customWidgets.js',
             exposes: {
