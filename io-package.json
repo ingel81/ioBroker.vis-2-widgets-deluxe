@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "vis-2-widgets-deluxe",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "news": {
+      "0.6.0": {
+        "en": "Updated to React 19 / MUI 9 for vis-2 2.20+ (requires vis-2 >= 2.20.8)",
+        "de": "Update auf React 19/MUI 9 für Vis-2 2.20+ (benötigt Vis-2 >= 2.20.8)",
+        "ru": "Обновлено до React 19/MUI 9 для версии 2 2.20+ (требуется версия 2 >= 2.20.8)",
+        "pt": "Atualizado para React 19/MUI 9 para vis-2 2.20+ (requer vis-2 >= 2.20.8)",
+        "nl": "Bijgewerkt naar React 19/MUI 9 voor vis-2 2.20+ (vereist vis-2 >= 2.20.8)",
+        "fr": "Mise à jour vers React 19/MUI 9 pour vis-2 2.20+ (nécessite vis-2 >= 2.20.8)",
+        "it": "Aggiornato a React 19/MUI 9 per vis-2 2.20+ (richiede vis-2 >= 2.20.8)",
+        "es": "Actualizado a React 19/MUI 9 para vis-2 2.20+ (requiere vis-2 >= 2.20.8)",
+        "pl": "Zaktualizowano do React 19/MUI 9 dla vis-2 2.20+ (wymaga vis-2 >= 2.20.8)",
+        "uk": "Оновлено до React 19/MUI 9 для vis-2 2.20+ (потрібен vis-2 >= 2.20.8)",
+        "zh-cn": "更新到 vis-2 2.20+ 的 React 19/MUI 9（需要 vis-2 >= 2.20.8）"
+      },
       "0.5.0": {
         "en": "New \"Navigation\" mode for view switching with highlight when on the target view\nSwitch mode: alternative toggle-switch style with separate colors per state\nDialogs: Material 3 look with filled-tonal buttons and widget icon in the header",
         "de": "Neuer \"Navigation\"-Modus zur Ansichtsvermittlung mit Highlight, wenn auf der Zielansicht\nSchaltmodus: alternativer Toggle-Schalter-Stil mit separaten Farben pro Zustand\nDialoge: Material 3 Look mit gefüllten Tasten und Widget-Symbol im Header",
@@ -80,19 +93,6 @@
         "pl": "Niewielkie poprawki (ESLint / Prettier)",
         "uk": "Фіксатори мінор (ESLint/Prettier)",
         "zh-cn": "小修( ESLint/ prettier)"
-      },
-      "0.4.2": {
-        "en": "Numeric Display: Formel-Feld für mathematische Berechnungen (z.B. `x / 1000` für W→kW)\nDisplay Modi: Text-Ausrichtung (Links/Mitte/Rechts) für Numeric und String Display",
-        "de": "Numerisches Display: Formel-Feld für mathematische Berechnungen (z.B. `x / 1000` für W→kW)\nDisplay Modi: Text-Ausrichtung (Links/Mitte/Rechts) für Numeric und String Display",
-        "ru": "Численный дисплей: Formel-Feld für mathematische Berechnungen (z.B. 'x / 1000' für W→kW)\nDisplay Modi: Text-Ausrichtung (Links/Mitte/Rechts) für Numeric und String Display",
-        "pt": "Mostrador numérico: Formel-Feld für mathematische Berechnungen (z.B. `x / 1000` für W→kW)\nMostrar Modi: Text-Ausrichtung (Links/Mitte/Rechts) für Numeric und String Display",
-        "nl": "Numerieke weergave: Formel-Feld für mathematische Berechnungen (z.B. \nDisplay Modi: Text-Ausrichtung (Links/Mitte/Rechts) für Numeric und String Display",
-        "fr": "Affichage numérique: Formel-Feld für mathématische Berechnungen (z.B. `x / 1000` für W→kW)\nAffichage Modi: Text-Ausrichtung (Liens/Mitte/Rechts) für Numeric und String Display",
-        "it": "Visualizzazione numerica: Formel-Feld für mathematische Berechnungen (z.B. `x / 1000` für W→kW)\nDisplay Modi: Text-Ausrichtung (Links/Mitte/Rechts) für Numeric und String Display",
-        "es": "Pantalla numérica: Formel-Feld für mathematische Berechnungen (z.B. `x / 1000` für W→kW)\nMostrar Modi: Text-Ausrichtung (Links/Mitte/Rechts) für Numeric und String Display",
-        "pl": "Wyświetlacz numeryczny: Formel- Feld für matematische Berechnungen (z.B. 'x / 1000' für W → kW)\nDisplay Modi: Text- Ausrichtung (Links / Mitte / Rechts) für Numeryc und String Display",
-        "uk": "Numeric Display: Formel-Feld für mathematische Berechnungen (z.B. `x / 1000` für W→kW)\nDisplay Modi: Text-Ausrichtung (Links/Mitte/Rechts) für Numeric und String Display",
-        "zh-cn": "数字显示:Formel-Feld für mathematische Berechnungen(z.B.`x / 1000' für W_kW)\n显示 Modi: Text-Ausrichtung (links/Mitte/Rechts) für 数字 und 字符串显示"
       }
     },
     "titleLang": {

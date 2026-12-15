@@ -95,7 +95,7 @@ Demo-Widget zum Testen und als Beispiel für die Widget-Entwicklung.
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.6.0 (2026-12-15)
 
 - Updated to React 19 / MUI 9 for vis-2 2.20+ (requires vis-2 >= 2.20.8)
 
