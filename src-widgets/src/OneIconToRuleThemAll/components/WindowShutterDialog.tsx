@@ -77,7 +77,7 @@ export const WindowShutterDialog: React.FC<WindowShutterDialogProps> = React.mem
         const openCount = panes.filter(p => p.state === 'open').length;
 
         // Render mini status icons
-        const renderStatusChips = (): JSX.Element[] => {
+        const renderStatusChips = (): React.JSX.Element[] => {
             const chips = [];
 
             if (closedCount > 0) {

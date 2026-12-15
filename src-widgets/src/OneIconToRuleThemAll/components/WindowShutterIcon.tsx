@@ -136,12 +136,12 @@ export const WindowShutterIcon: React.FC<WindowShutterIconProps> = React.memo(
         };
 
         // Render shutter slats (lamellen) - pro Flügel, nur im Glasbereich
-        const renderShutter = (): JSX.Element[] => {
+        const renderShutter = (): React.JSX.Element[] => {
             const slatHeight = 3; // Feste Lamellenhöhe
             const slatGap = 0.5; // Fester Abstand zwischen Lamellen
             const slatPitch = slatHeight + slatGap; // Gesamthöhe pro Lamelle
 
-            const slats: JSX.Element[] = [];
+            const slats: React.JSX.Element[] = [];
 
             // Rendere Rolladen für jeden Flügel separat
             panePositions.forEach((pos, paneIdx) => {
@@ -214,7 +214,7 @@ export const WindowShutterIcon: React.FC<WindowShutterIconProps> = React.memo(
         };
 
         // Render individual pane frame (for each window pane)
-        const renderPaneFrame = (x: number, width: number, idx: number): JSX.Element => {
+        const renderPaneFrame = (x: number, width: number, idx: number): React.JSX.Element => {
             const pane = panes[idx];
             const frameX = x + PANE_INNER_OFFSET;
             const frameY = MAIN_FRAME_OFFSET + PANE_INNER_OFFSET;
@@ -284,7 +284,7 @@ export const WindowShutterIcon: React.FC<WindowShutterIconProps> = React.memo(
         };
 
         // Render glass pane (always visible) - transparent um Rolladen zu zeigen
-        const renderGlassPane = (x: number, width: number, idx: number): JSX.Element => {
+        const renderGlassPane = (x: number, width: number, idx: number): React.JSX.Element => {
             const pane = panes[idx];
             const glassX = x + PANE_INNER_OFFSET + PANE_FRAME_WIDTH;
             const glassY = MAIN_FRAME_OFFSET + PANE_INNER_OFFSET + PANE_FRAME_WIDTH;
@@ -368,7 +368,7 @@ export const WindowShutterIcon: React.FC<WindowShutterIconProps> = React.memo(
         };
 
         // Render status indicator for a pane
-        const renderPaneStatus = (pane: (typeof panes)[0], x: number, width: number): JSX.Element | null => {
+        const renderPaneStatus = (pane: (typeof panes)[0], x: number, width: number): React.JSX.Element | null => {
             const glassX = x + PANE_INNER_OFFSET + PANE_FRAME_WIDTH;
             const glassY = MAIN_FRAME_OFFSET + PANE_INNER_OFFSET + PANE_FRAME_WIDTH;
             const glassWidth = width - 2 * PANE_INNER_OFFSET - 2 * PANE_FRAME_WIDTH;
@@ -410,7 +410,7 @@ export const WindowShutterIcon: React.FC<WindowShutterIconProps> = React.memo(
         };
 
         // Render handles (Griffe) - rotieren je nach Status
-        const renderHandles = (): JSX.Element[] => {
+        const renderHandles = (): React.JSX.Element[] => {
             const handleLength = 8;
             const handleThickness = 1.2;
 

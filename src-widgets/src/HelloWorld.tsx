@@ -246,11 +246,7 @@ class HelloWorld extends Generic<HelloWorldRxData, HelloWorldState> {
                 >
                     Counter Demo
                 </Typography>
-                <Box
-                    display="flex"
-                    alignItems="center"
-                    justifyContent="space-between"
-                >
+                <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <IconButton
                         onClick={() => this.onCounterChange(-1)}
                         disabled={isAtMin || this.state.editMode}
@@ -259,10 +255,7 @@ class HelloWorld extends Generic<HelloWorldRxData, HelloWorldState> {
                         <RemoveIcon />
                     </IconButton>
 
-                    <Box
-                        textAlign="center"
-                        flex={1}
-                    >
+                    <Box sx={{ textAlign: 'center', flex: 1 }}>
                         <Typography
                             variant="h4"
                             component="div"
@@ -288,11 +281,7 @@ class HelloWorld extends Generic<HelloWorldRxData, HelloWorldState> {
                     </IconButton>
                 </Box>
 
-                <Box
-                    display="flex"
-                    justifyContent="center"
-                    mt={1}
-                >
+                <Box sx={{ display: 'flex', justifyContent: 'center', mt: 1 }}>
                     <Button
                         size="small"
                         startIcon={<RefreshIcon />}
@@ -333,7 +322,7 @@ class HelloWorld extends Generic<HelloWorldRxData, HelloWorldState> {
                         disabled={this.state.editMode}
                     />
                     {this.state.rxData.counterOid && (
-                        <Box mt={1}>
+                        <Box sx={{ mt: 1 }}>
                             <Chip
                                 label={`State: ${this.state.rxData.counterOid}`}
                                 size="small"
@@ -342,8 +331,7 @@ class HelloWorld extends Generic<HelloWorldRxData, HelloWorldState> {
                             />
                             <Typography
                                 variant="caption"
-                                display="block"
-                                mt={1}
+                                sx={{ display: 'block', mt: 1 }}
                             >
                                 Last Update: {this.state.lastUpdate}
                             </Typography>
@@ -381,11 +369,7 @@ class HelloWorld extends Generic<HelloWorldRxData, HelloWorldState> {
                     border: '2px dashed #ff9800',
                 }}
             >
-                <Box
-                    display="flex"
-                    alignItems="center"
-                    mb={1}
-                >
+                <Box sx={{ display: 'flex', alignItems: 'center', mb: 1 }}>
                     <BugReportIcon sx={{ mr: 1, color: '#ff9800' }} />
                     <Typography
                         variant="subtitle2"

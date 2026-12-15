@@ -95,6 +95,10 @@ Demo-Widget zum Testen und als Beispiel für die Widget-Entwicklung.
   Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- Updated to React 19 / MUI 9 for vis-2 2.20+ (requires vis-2 >= 2.20.8)
+
 ### 0.5.0 (2026-05-05)
 
 - New "Navigation" mode for view switching with highlight when on the target view
