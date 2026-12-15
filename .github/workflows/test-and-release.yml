@@ -35,6 +35,7 @@ jobs:
                   lint: true
 
     # Runs adapter tests on all supported node versions and OSes
+    # (no macOS: hosted macOS runners were often not available, and the adapter never runs there)
     adapter-tests:
         if: contains(github.event.head_commit.message, '[skip ci]') == false
 
@@ -42,7 +43,7 @@ jobs:
         strategy:
             matrix:
                 node-version: [20.x, 22.x]
-                os: [ubuntu-latest, windows-latest, macos-latest]
+                os: [ubuntu-latest, windows-latest]
 
         steps:
             - uses: ioBroker/testing-action-adapter@v1
@@ -52,10 +53,38 @@ jobs:
                   # Install dependencies in both root and src-widgets
                   install-command: 'npm ci && cd src-widgets && npm ci'
                   build: true
+                  # package.json / io-package.json checks
+                  extra-tests: 'npm run test:package'
+
+    # Loads the widget set into a real vis-2 editor (headless browser) and adds every widget.
+    # Catches widget sets that vis-2 refuses to load, e.g. after a React/MUI change in vis-2.
+    widget-e2e:
+        if: contains(github.event.head_commit.message, '[skip ci]') == false
+
+        runs-on: ubuntu-latest
+
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: '22.x'
+            - name: Install dependencies
+              run: npm ci && cd src-widgets && npm ci
+            - name: Build
+              run: npm run build
+            - name: Widget test
+              run: npm run test:js
+            - name: Upload screenshots
+              if: always()
+              uses: actions/upload-artifact@v7
+              with:
+                  name: widget-screenshots
+                  path: tmp/screenshots
+                  if-no-files-found: ignore
 
     # Deploys the final package to NPM
     deploy:
-        needs: [check-and-lint, adapter-tests]
+        needs: [check-and-lint, adapter-tests, widget-e2e]
 
         # Trigger this step only when a commit on any branch is tagged with a version number
         if: |
