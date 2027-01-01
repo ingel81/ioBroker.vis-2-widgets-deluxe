@@ -33,7 +33,7 @@
     "@iobroker/vis-2-widgets-testing": "^2.0.1",
     "@types/mocha": "^10.0.10",
     "@types/node": "^25.9.13",
-    "chai": "^6.2.2",
+    "chai": "^6.3.0",
     "mocha": "^11.7.5",
     "typescript": "~6.0.3"
   },
